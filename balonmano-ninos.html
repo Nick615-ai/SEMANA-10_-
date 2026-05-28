@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Aprende Balonmano! - Guía Interactiva para Niños</title>
+  
+  <!-- Configuración PWA vía Data URI -->
+  <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22Aprende%20Balonmano%22%2C%22short_name%22%3A%22BalonmanoNi%C3%B1os%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FFF9F0%22%2C%22theme_color%22%3A%22%23FF6B35%22%7D">
+  <meta name="theme-color" content="#FF6B35">
+
+  <!-- Fuentes de Google: Baloo 2 para títulos y Nunito para textos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- ESTILOS GENERALES --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #FFF9F0; /* Fondo cálido y limpio */
+      color: #333333;
+      font-size: 19px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Baloo 2', sans-serif;
+      color: #1B74E4; /* Azul principal */
+      line-height: 1.2;
+    }
+
+    /* --- ANIMACIONES CSS --- */
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-5deg); }
+      75% { transform: rotate(5deg); }
+    }
+
+    .anim-bounce {
+      display: inline-block;
+      animation: bounce 2.5s infinite ease-in-out;
+    }
+
+    .anim-wiggle {
+      display: inline-block;
+      animation: wiggle 3s infinite ease-in-out;
+    }
+
+    /* Reducción de movimiento si el sistema lo prefiere */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* --- EFECTOS HOVER (Inspirados en Prismic) --- */
+    .card-hover {
+      transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(27, 116, 228, 0.15);
+    }
+
+    .step-hover {
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+    .step-hover:hover {
+      transform: translateX(8px);
+      background-color: #FFF1D6;
+    }
+
+    /* --- LAYOUT Y CONTENEDORES --- */
+    .container {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* 1. HERO SECTION */
+    .hero {
+      background-color: #FFD60A; /* Amarillo vibrante */
+      text-align: center;
+      padding: 50px 20px;
+      border-bottom: 8px solid #FF6B35;
+      border-radius: 0 0 30px 30px;
+    }
+
+    .hero-mascota {
+      font-size: 80px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 45px;
+      color: #FF6B35;
+      text-shadow: 2px 2px 0px #FFF;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #1B74E4;
+      color: #FFF;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-weight: 900;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* 2. BURBUJA GUÍA */
+    .burbuja-seccion {
+      margin: 40px 0;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #FFF;
+      padding: 25px;
+      border-radius: 20px;
+      border: 3px dashed #FF6B35;
+    }
+
+    .burbuja-mascota {
+      font-size: 60px;
+    }
+
+    .burbuja-texto h2 {
+      font-size: 26px;
+      margin-bottom: 5px;
+    }
+
+    /* 3. IDEA CENTRAL */
+    .idea-central {
+      background-color: #FF6B35; /* Naranja */
+      color: #FFF;
+      text-align: center;
+      padding: 40px 20px;
+      border-radius: 24px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+      margin-bottom: 40px;
+    }
+
+    .idea-central h3 {
+      color: #FFF;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .palabra-gigante {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 90px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 2px;
+      text-shadow: 4px 4px 0px #1B74E4;
+      margin: 15px 0;
+    }
+
+    /* 4. DATOS CLAVE (GRID) */
+    .grid-datos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .card-dato {
+      background: #FFF;
+      padding: 25px;
+      border-radius: 20px;
+      border: 3px solid #1B74E4;
+      text-align: center;
+    }
+
+    .card-icon {
+      font-size: 45px;
+      margin-bottom: 10px;
+    }
+
+    .card-dato h4 {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 24px;
+      color: #1B74E4;
+      margin-bottom: 10px;
+    }
+
+    /* 5. PASOS SECUENCIALES */
+    .seccion-pasos {
+      background: #FFF;
+      padding: 30px;
+      border-radius: 24px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+
+    .seccion-pasos h3 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .lista-pasos {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .paso-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 15px 20px;
+      background-color: #FFF9F0;
+      border-radius: 15px;
+      border-left: 6px solid #FFD60A;
+    }
+
+    .paso-numero {
+      background: #FFD60A;
+      color: #333;
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* 6. EL CAMPO DE JUEGO (SVG) */
+    .seccion-campo {
+      background: #FFF;
+      padding: 30px;
+      border-radius: 24px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .seccion-campo h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .contenedor-svg {
+      max-width: 100%;
+      background: #2ECC71; /* Verde césped/pista */
+      border: 4px solid #FFF;
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+      margin: 20px 0;
+    }
+
+    .campo-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 7. EL PORTERO */
+    .card-portero {
+      background: #1B74E4;
+      color: #FFF;
+      padding: 30px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .card-portero h3 {
+      color: #FFD60A;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .portero-emoji {
+      font-size: 70px;
+    }
+
+    /* 8. QUIZ INTERACTIVO */
+    .seccion-quiz {
+      background: #FFF;
+      padding: 35px;
+      border-radius: 24px;
+      border: 4px solid #2ECC71; /* Borde verde divertido */
+    }
+
+    .seccion-quiz h3 {
+      color: #2ECC71;
+      font-size: 32px;
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .quiz-sub {
+      text-align: center;
+      color: #666;
+      margin-bottom: 25px;
+      font-weight: bold;
+    }
+
+    .quiz-pregunta {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .quiz-opciones {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn-opcion {
+      font-family: 'Nunito', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 14px 20px;
+      background-color: #FFF9F0;
+      border: 2px solid #E0E0E0;
+      border-radius: 15px;
+      cursor: pointer;
+      text-align: left;
+      min-height: 44px; /* Touch target */
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .btn-opcion:hover:not(:disabled) {
+      border-color: #2ECC71;
+      background-color: #E8F8F0;
+    }
+
+    .btn-opcion:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    /* Estados del feedback visual */
+    .btn-opcion.correct {
+      background-color: #2ECC71 !important;
+      color: white !important;
+      border-color: #2ECC71 !important;
+    }
+
+    .btn-opcion.wrong {
+      background-color: #E74C3C !important;
+      color: white !important;
+      border-color: #E74C3C !important;
+    }
+
+    .quiz-feedback {
+      font-weight: 800;
+      font-size: 20px;
+      min-height: 30px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    
+    .text-correct { color: #2ECC71; }
+    .text-wrong { color: #E74C3C; }
+
+    .btn-siguiente {
+      display: block;
+      width: 100%;
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      background-color: #FFD60A;
+      color: #333;
+      border: none;
+      padding: 12px;
+      border-radius: 15px;
+      cursor: pointer;
+      box-shadow: 0 5px 0px #D8B400;
+      transition: all 0.1s;
+    }
+
+    .btn-siguiente:hover:not(:disabled) {
+      background-color: #FFE240;
+    }
+
+    .btn-siguiente:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0px #D8B400;
+    }
+
+    .btn-siguiente:disabled {
+      background-color: #E0E0E0;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* 9. BANNER PWA TOAST */
+    .pwa-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(150px);
+      background: #333;
+      color: #FFF;
+      padding: 15px 25px;
+      border-radius: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      z-index: 1000;
+      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      width: 90%;
+      max-width: 400px;
+    }
+
+    .pwa-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .btn-pwa {
+      background: #FFD60A;
+      color: #333;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* --- RESPONSIVIDAD --- */
+    @media (max-width: 600px) {
+      .burbuja-seccion {
+        flex-direction: column;
+        text-align: center;
+      }
+      .card-portero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .palabra-gigante {
+        font-size: 65px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. HERO SECTION -->
+  <header class="hero">
+    <div class="hero-mascota anim-bounce">🦁</div>
+    <h1>¡Aprende Balonmano!</h1>
+    <span class="badge" aria-label="Nivel Inicial Primario">¡Diversión en la Pista!</span>
+  </header>
+
+  <main class="container">
+
+    <!-- 2. BURBUJA GUÍA -->
+    <section class="burbuja-seccion" aria-label="Introducción de la mascota">
+      <div class="burbuja-mascota anim-wiggle">🦁</div>
+      <div class="burbuja-texto">
+        <h2>¡Hola, soy Leo el León!</h2>
+        <p>¿Te gustan los deportes rápidos donde se usan las manos y se meten muchos goles? ¡Acompáñame a descubrir el emocionante mundo del balonmano! 🤾‍♂️</p>
+      </div>
+    </section>
+
+    <!-- 3. IDEA CENTRAL -->
+    <section class="idea-central">
+      <h3>¿Cuál es la súper meta de este juego?</h3>
+      <p>Es muy fácil e increíblemente divertido...</p>
+      <div class="palabra-gigante" aria-label="¡Meter GOL!">¡GOL!</div>
+      <p>¡El equipo que logre meter más veces la pelota dentro de la portería contraria gana el partido! 🏆</p>
+    </section>
+
+    <!-- 4. DATOS CLAVE -->
+    <section class="grid-datos" aria-label="Reglas divertidas de oro">
+      <div class="card-dato card-hover">
+        <div class="card-icon">👥</div>
+        <h4>7 Jugadores</h4>
+        <p>En la pista juegan 6 jugadores de campo y 1 portero que defiende con todo su cuerpo.</p>
+      </div>
+      <div class="card-dato card-hover">
+        <div class="card-icon">👟</div>
+        <h4>¡Máximo 3 Pasos!</h4>
+        <p>Puedes correr dando solo 3 pasos seguidos con el balón en las manos antes de botarlo o pasarlo.</p>
+      </div>
+      <div class="card-dato card-hover">
+        <div class="card-icon">⏱️</div>
+        <h4>30 Minutos</h4>
+        <p>El partido se divide en dos tiempos super rápidos de 30 minutos cada uno para darlo todo.</p>
+      </div>
+      <div class="card-dato card-hover">
+        <div class="card-icon">🖐️</div>
+        <h4>Con los Dedos</h4>
+        <p>El balón se sujeta firmemente utilizando las yemas de tus dedos para lanzar con puntería.</p>
+      </div>
+    </section>
+
+    <!-- 5. PASOS PARA ANOTAR -->
+    <section class="seccion-pasos">
+      <h3>¡Los 3 Pasos Secretos para el Gol! 🏃‍♂️💨</h3>
+      <div class="lista-pasos">
+        <div class="paso-item step-hover">
+          <div class="paso-numero">1</div>
+          <p><strong>Recibe y Controla:</strong> Sujeta el balón con tus dedos y mira rápidamente a la portería rival.</p>
+        </div>
+        <div class="paso-item step-hover">
+          <div class="paso-numero">2</div>
+          <p><strong>Avanza con Ritmo:</strong> Da tus 3 pasos permitidos o bota el balón esquivando la defensa.</p>
+        </div>
+        <div class="paso-item step-hover">
+          <div class="paso-numero">3</div>
+          <p><strong>¡El Gran Salto!:</strong> Salta fuerte en el aire para superar a los defensas por alto y lanza con poder.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EL CAMPO (SVG) -->
+    <section class="seccion-campo">
+      <h3>La Pista de Juego 📐</h3>
+      <p>¡Es un gran rectángulo que mide 40 metros de largo por 20 metros de ancho!</p>
+      
+      <div class="contenedor-svg">
+        <svg class="campo-svg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Fondo de la pista -->
+          <rect width="400" height="200" fill="#2ECC71"/>
+          <!-- Línea central -->
+          <line x1="200" y1="0" x2="200" y2="200" stroke="#FFF" stroke-width="4"/>
+          <!-- Círculo central -->
+          <circle cx="200" cy="100" r="25" fill="none" stroke="#FFF" stroke-width="3"/>
+          
+          <!-- Área de Portería Izquierda (6m aproximado visual) -->
+          <path d="M 0,40 A 60,60 0 0,1 60,100 A 60,60 0 0,1 0,160" fill="none" stroke="#FFD60A" stroke-width="4" stroke-dasharray="2,2"/>
+          <rect x="0" y="80" width="10" height="40" fill="#FFF" stroke="#333" stroke-width="2"/>
+          <text x="15" y="105" fill="#FFF" font-size="12" font-family="sans-serif" font-weight="bold">¡Área 6m!</text>
+
+          <!-- Área de Portería Derecha (6m aproximado visual) -->
+          <path d="M 400,40 A 60,60 0 0,0 340,100 A 60,60 0 0,0 400,160" fill="none" stroke="#FFD60A" stroke-width="4" stroke-dasharray="2,2"/>
+          <rect x="390" y="80" width="10" height="40" fill="#FFF" stroke="#333" stroke-width="2"/>
+          <text x="325" y="105" fill="#FFF" font-size="12" font-family="sans-serif" font-weight="bold">¡Área 6m!</text>
+
+          <!-- Marcaciones de tamaño texto -->
+          <text x="175" y="25" fill="#FFF" font-size="14" font-family="sans-serif" font-weight="bold">40 metros</text>
+          <text x="10" y="25" fill="#FFF" font-size="14" font-family="sans-serif" font-weight="bold" transform="rotate(90 10 25)">20m</text>
+        </svg>
+      </div>
+      <p style="font-size: 17px; color: #555;">⚠️ <strong>Regla de oro:</strong> Ningún jugador de campo (salvo el portero) puede pisar el área amarilla de 6 metros. ¡Se debe lanzar desde afuera! 🚫</p>
+    </section>
+
+    <!-- 7. EL PORTERO -->
+    <section class="card-portero card-hover">
+      <div class="portero-emoji">🧤</div>
+      <div>
+        <h3>El Guardián del Equipo: ¡El Portero!</h3>
+        <p>Es una pieza súper importante. Debe ser muy rápido, ágil y valiente. Desde sus manos nacen los mejores contraataques rápidos y tiene la misión especial de detener los penaltis desde la línea de los 7 metros. 🛡️</p>
+      </div>
+    </section>
+
+    <!-- 8. QUIZ INTERACTIVO -->
+    <section class="seccion-quiz">
+      <h3>¡El Súper Reto del León! 🦁✨</h3>
+      <p class="quiz-sub">Demuestra lo que aprendiste hoy</p>
+      
+      <div id="quiz-box">
+        <div class="quiz-pregunta" id="pregunta-texto">Cargando pregunta...</div>
+        <div class="quiz-opciones" id="opciones-contenedor"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn-siguiente" id="btn-siguiente" disabled>Siguiente Pregunta ➡️</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BANNER PWA TOAST -->
+  <div class="pwa-toast" id="pwa-toast">
+    <span>📱 ¡Instala esta App en tu pantalla!</span>
+    <button class="btn-pwa" id="btn-instalar">Instalar</button>
+  </div>
+
+  <!-- 9. FOOTER CON CRÉDITOS -->
+  <footer class="app-footer" style="text-align: center; padding: 2rem; border-top: 3px solid #FFD60A; margin-top: 3rem; color: #666; font-size: 0.95rem;">
+    <!-- ✏️ REEMPLAZA: escribe tu nombre y apellido aquí -->
+    <p>Creado por: <strong>PAOLA MARYORIE LIMAYLLA COTOS</strong></p>
+    <p>¡Un juego de agilidad, equipo y muchos goles! 🤾‍♂️</p>
+  </footer>
+
+  <!-- LÓGICA DE JAVASCRIPT VANILLA -->
+  <script>
+    // --- BANCO DE PREGUNTAS DEL QUIZ ---
+    const preguntas = [
+      {
+        id: 1,
+        pregunta: "¿Cuántos jugadores de cada equipo entran a la pista de balonmano?",
+        opciones: ["5 jugadores", "11 jugadores", "7 jugadores", "9 jugadores"],
+        correcta: 2,
+        feedbackCorrecto: "¡Eso es! Son 7 campeones en total (6 en la pista y 1 en la portería). 🎉",
+        feedbackIncorrecto: "¡Cerca! Recuerda que juegan 6 en la pista y 1 portero en total. 🦁"
+      },
+      {
+        id: 2,
+        pregunta: "¿Cuántos pasos máximos seguidos puedes dar con la pelota en las manos sin botarla?",
+        opciones: ["¡Hasta 5 pasos!", "Solo 3 pasos", "Los que yo quiera", "Ninguno, no te puedes mover"],
+        correcta: 1,
+        feedbackCorrecto: "¡Súper bien! La 'Regla de los 3' te permite dar hasta 3 pasos para planear tu tiro. 👟",
+        feedbackIncorrecto: "¡Oh! Recuerda la mágica 'Regla de los 3' pasos antes de pasar o botar. ✨"
+      },
+      {
+        id: 3,
+        pregunta: "¿Cómo se debe sujetar de forma correcta el balón de balonmano?",
+        opciones: ["Con las dos palmas planas", "Con los codos", "Con las yemas de los dedos", "Con los puños cerrados"],
+        correcta: 2,
+        feedbackCorrecto: "¡Correcto! Usar las yemas de los dedos te da un agarre firme y control del tiro. 🖐️",
+        feedbackIncorrecto: "¡Casi! Tienes que usar la punta y yemas de tus dedos para sujetarlo como un profesional. 🎈"
+      },
+      {
+        id: 4,
+        pregunta: "¿Qué jugador tiene la misión especial de defender los penaltis de los 7 metros?",
+        opciones: ["El Pivote", "El Central", "El Extremo", "El Portero"],
+        correcta: 3,
+        feedbackCorrecto: "¡Exacto! El portero es el gran guardián y el héroe de la defensa. 🧤",
+        feedbackIncorrecto: "¡Prueba otra vez! Quien usa guantes y cuida los tiros libres es el portero. 🛡️"
+      }
+    ];
+
+    let indicePreguntaActual = 0;
+
+    const textoPregunta = document.getElementById("pregunta-texto");
+    const contenedorOpciones = document.getElementById("opciones-contenedor");
+    const contenedorFeedback = document.getElementById("quiz-feedback");
+    const btnSiguiente = document.getElementById("btn-siguiente");
+
+    function cargarPregunta() {
+      // Limpiar estados anteriores
+      contenedorFeedback.innerHTML = "";
+      contenedorFeedback.className = "quiz-feedback";
+      btnSiguiente.disabled = true;
+      contenedorOpciones.innerHTML = "";
+
+      const item = preguntas[indicePreguntaActual];
+      textoPregunta.innerText = `${indicePreguntaActual + 1}. ${item.pregunta}`;
+
+      item.opciones.forEach((opcion, index) => {
+        const boton = document.createElement("button");
+        boton.innerText = opcion;
+        boton.classList.add("btn-opcion");
+        boton.onclick = () => verificarRespuesta(index, boton);
+        contenedorOpciones.appendChild(boton);
+      });
+    }
+
+    function verificarRespuesta(indiceSeleccionado, botonSeleccionado) {
+      const item = preguntas[indicePreguntaActual];
+      const todosLosBotones = contenedorOpciones.querySelectorAll(".btn-opcion");
+
+      // Desactivar todos los botones una vez que se responde
+      todosLosBotones.forEach(btn => btn.disabled = true);
+
+      if (indiceSeleccionado === item.correcta) {
+        botonSeleccionado.classList.add("correct");
+        contenedorFeedback.innerText = item.feedbackCorrecto;
+        contenedorFeedback.classList.add("text-correct");
+      } else {
+        botonSeleccionado.classList.add("wrong");
+        // Resaltar la correcta para aprender
+        todosLosBotones[item.correcta].classList.add("correct");
+        contenedorFeedback.innerText = item.feedbackIncorrecto;
+        contenedorFeedback.classList.add("text-wrong");
+      }
+
+      btnSiguiente.disabled = false;
+    }
+
+    btnSiguiente.onclick = () => {
+      indicePreguntaActual++;
+      if (indicePreguntaActual < preguntas.length) {
+        cargarPregunta();
+      } else {
+        // Fin del juego
+        textoPregunta.innerText = "¡Súper reto completado! 🏆";
+        contenedorOpciones.innerHTML = "<p style='text-align:center; font-weight:bold; font-size:22px; color:#1B74E4;'>¡Ya eres todo un experto en Balonmano! Sigue practicando y diviértete en la cancha. 🦁🤾‍♂️</p>";
+        contenedorFeedback.innerHTML = "";
+        btnSiguiente.innerText = "¡Volver a Empezar! 🔄";
+        btnSiguiente.disabled = false;
+        indicePreguntaActual = -1; // Para reiniciar si pulsa el botón
+      }
+    };
+
+    // Inicializar el quiz al cargar la página
+    cargarPregunta();
+
+    // --- LÓGICA DE SIMULACIÓN PWA E INSTALACIÓN ---
+    window.addEventListener('load', () => {
+      const toast = document.getElementById("pwa-toast");
+      // Mostrar el aviso de instalación a los 3 segundos
+      setTimeout(() => {
+        toast.classList.add("show");
+      }, 3000);
+
+      document.getElementById("btn-instalar").onclick = () => {
+        alert("¡Genial! Esta aplicación interactiva para niños se ha agregado simbólicamente a tu pantalla de inicio.");
+        toast.classList.remove("show");
+      };
+    });
+
+    // Inyección de Service Worker básico vía Blob URL (Habilita capacidades Offline)
+    const swCode = `
+      self.addEventListener('install', e => self.skipWaiting());
+      self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => new Response("Modo sin conexión activo"))));
+    `;
+    const blob = new Blob([swCode], { type: 'application/javascript' });
+    const swUrl = URL.createObjectURL(blob);
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register(swUrl).catch(err => console.log("SW offline cargado de forma local"));
+    }
+  </script>
+</body>
+</html>

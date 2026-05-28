@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balonmano Pro - Guía Interactiva</title>
+  
+  <!-- Configuración PWA Embebida vía Data URI -->
+  <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22Balonmano%20Pro%22%2C%22short_name%22%3A%22BalonmanoPro%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230A192F%22%2C%22theme_color%22%3A%22%230A192F%22%7D">
+  <meta name="theme-color" content="#0A192F">
+
+  <!-- Fuentes de Google: Inter para excelente legibilidad y jerarquía digital -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- CONFIGURACIONES RAÍZ Y VARIABLES --- */
+    :root {
+      --bg-primary: #0A192F;       /* Azul marino profundo (Modo Oscuro) */
+      --bg-secondary: #112240;     /* Azul tarjeta */
+      --accent: #64FFDA;           /* Cian Neón */
+      --text-main: #CCD6F6;        /* Gris claro de alto contraste */
+      --text-muted: #8892B0;       /* Gris medio para descripciones */
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Reducción de movimiento por accesibilidad */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* --- EFECTOS HOVER PRISMIC & GLASSMORPHISM --- */
+    .glass-card {
+      background: rgba(17, 34, 64, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(100, 255, 218, 0.1);
+      border-radius: 12px;
+      padding: 24px;
+      transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
+                  box-shadow 0.3s ease, 
+                  border-color 0.3s ease;
+    }
+
+    /* Efecto Hover: Elevación con resplandor cian neón */
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 20px rgba(100, 255, 218, 0.08);
+    }
+
+    /* Efecto Hover interactivo de botones */
+    .btn-action {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 12px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .btn-action:hover {
+      background-color: rgba(100, 255, 218, 0.1);
+    }
+
+    /* --- LAYOUT --- */
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* HEADER / HERO */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 40px 20px;
+    }
+    
+    .hero-tag {
+      color: var(--accent);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 18px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* CENTRAL CORE */
+    .central-core {
+      text-align: center;
+      background: linear-gradient(135deg, #112240 0%, #0A192F 100%);
+      border-left: 4px solid var(--accent);
+      padding: 30px;
+      border-radius: 8px;
+      margin-bottom: 40px;
+    }
+    .central-core h2 {
+      font-size: 24px;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .central-core .highlight {
+      color: var(--accent);
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    /* GRID DE MÓDULOS (SEGMENTACIÓN) */
+    .grid-modules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .module-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    .grid-modules h3 {
+      font-size: 20px;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .grid-modules p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* SECCIÓN CAMPO DE JUEGO (TACTICAL CANVAS) */
+    .tactical-section {
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 40px;
+    }
+
+    .tactical-section h2 {
+      font-size: 24px;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .canvas-container {
+      background: #172A45;
+      border: 2px solid #233554;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 20px 0;
+    }
+
+    .field-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* MÓDULO ADICIONAL: TÉCNICAS DE LANZAMIENTO */
+    .tecnicas-section {
+      margin-bottom: 40px;
+    }
+    .tecnicas-section h2 {
+      font-size: 24px;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .lista-tecnicas {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .tecnica-item {
+      background: var(--bg-secondary);
+      padding: 16px 20px;
+      border-radius: 8px;
+      border-left: 3px solid #233554;
+      transition: border-color 0.2s;
+    }
+    .tecnica-item:hover {
+      border-color: var(--accent);
+    }
+    .tecnica-item h4 {
+      color: var(--white);
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+    .tecnica-item p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* COMPONENTE INTERACTIVO: COACH QUIZ */
+    .quiz-section {
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      padding: 32px;
+      border: 1px solid rgba(100, 255, 218, 0.2);
+    }
+
+    .quiz-section h2 {
+      font-size: 26px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .quiz-subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .quiz-question {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .option-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--text-main);
+      background: #172A45;
+      border: 1px solid #233554;
+      padding: 14px 20px;
+      border-radius: 6px;
+      text-align: left;
+      cursor: pointer;
+      min-height: 48px;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #233554;
+    }
+
+    /* Estados de Feedback Constructivo */
+    .option-btn.correct {
+      background: rgba(46, 204, 113, 0.15) !important;
+      border-color: #2ECC71 !important;
+      color: #2ECC71 !important;
+    }
+
+    .option-btn.wrong {
+      background: rgba(231, 76, 60, 0.15) !important;
+      border-color: #E74C3C !important;
+      color: #E74C3C !important;
+    }
+
+    .quiz-feedback {
+      min-height: 40px;
+      font-size: 15px;
+      margin-bottom: 24px;
+      padding: 12px;
+      border-radius: 6px;
+      display: none;
+    }
+    .quiz-feedback.show {
+      display: block;
+    }
+    .feedback-success {
+      background: rgba(46, 204, 113, 0.1);
+      color: #2ECC71;
+      border-left: 4px solid #2ECC71;
+    }
+    .feedback-error {
+      background: rgba(231, 76, 60, 0.1);
+      color: #E74C3C;
+      border-left: 4px solid #E74C3C;
+    }
+
+    .next-btn {
+      width: 100%;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .next-btn:hover:not(:disabled) {
+      background: rgba(100, 255, 218, 0.1);
+    }
+    .next-btn:disabled {
+      border-color: #233554;
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    /* TOAST DE NOTIFICACIÓN PWA */
+    .pwa-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(150px);
+      background: var(--bg-secondary);
+      border: 1px solid var(--accent);
+      color: var(--text-main);
+      padding: 16px 24px;
+      border-radius: 8px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      z-index: 1000;
+      width: 90%;
+      max-width: 420px;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .pwa-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+    .pwa-toast button {
+      background: var(--accent);
+      color: var(--bg-primary);
+      border: none;
+      padding: 8px 16px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* --- RESPONSIVIDAD --- */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 32px; }
+      .hero p { font-size: 15px; }
+      .quiz-section { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <span class="hero-tag">Módulo E-Sports Táctico</span>
+    <h1>BALONMANO PRO</h1>
+    <p>Domina las dinámicas de juego, reglas oficiales y la distribución en cancha de forma digital.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- CORE CONCEPT (PRINCIPIO DE COHERENCIA) -->
+    <section class="central-core">
+      <h2>Misión Principal del Juego</h2>
+      <div class="highlight">ANOTAR EN LA PORTERÍA RIVAL</div>
+      <p style="color: var(--text-muted); font-size: 14px; margin-top: 5px;">
+        Desplazamiento mediante pases rápidos e inserción del balón en la red contraria. Gana el equipo con mayor número de anotaciones en el tiempo reglamentario.
+      </p>
+    </section>
+
+    <!-- MODULES SYSTEM (PRINCIPIO DE SEGMENTACIÓN) -->
+    <section class="grid-modules" aria-label="Estructura Reglamentaria Básica">
+      
+      <article class="glass-card">
+        <div class="module-icon">🎮</div>
+        <h3>Estructura del Plantel</h3>
+        <p>Cada equipo despliega un total de <strong>7 jugadores activos</strong> simultáneamente en el campo: 6 jugadores de movimiento táctico y 1 guardameta (portero).</p>
+      </article>
+
+      <article class="glass-card">
+        <div class="module-icon">⚡</div>
+        <h3>Regla de Retención</h3>
+        <p>Dispones de un límite crítico de un <strong>máximo de 3 pasos</strong> consecutivos o 3 segundos de posesión estática con el balón en las manos antes de botar, pasar o tirar.</p>
+      </article>
+
+      <article class="glass-card">
+        <div class="module-icon">⏱️</div>
+        <h3>Cronómetro Oficial</h3>
+        <p>El juego competitivo se fracciona estrictamente en <strong>dos períodos de 30 minutos</strong> netos, con una ventana intermedia de 10 minutos de descanso estratégico.</p>
+      </article>
+
+      <article class="glass-card">
+        <div class="module-icon">🎯</div>
+        <h3>Control Ergonómico</h3>
+        <p>El esférico se manipula exclusivamente con las **yemas de los dedos**, maximizando el agarre y la transferencia de energía durante pases y remates a alta velocidad.</p>
+      </article>
+
+    </section>
+
+    <!-- TACTICAL FIELD SYSTEM (SEÑALIZACIÓN Y ENFOQUE VISUAL) -->
+    <section class="tactical-section">
+      <h2>El Tablero Táctico (40m × 20m)</h2>
+      <p style="color: var(--text-muted); font-size: 15px;">Dimensiones oficiales e infraestructuras del terreno de juego. Explora la delimitación espacial reglamentaria:</p>
+      
+      <div class="canvas-container">
+        <svg class="field-svg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Terreno de juego Base -->
+          <rect width="400" height="200" fill="#172A45" stroke="#233554" stroke-width="4"/>
+          <!-- Eje de División Central -->
+          <line x1="200" y1="0" x2="200" y2="200" stroke="#64FFDA" stroke-width="2" stroke-opacity="0.6"/>
+          <!-- Círculo de reinicio central -->
+          <circle cx="200" cy="100" r="30" fill="none" stroke="#64FFDA" stroke-width="2" stroke-opacity="0.4"/>
+          
+          <!-- Línea discontinua de Golpe Franco (9 metros) - Lado Izquierdo -->
+          <path d="M 0,20 A 90,90 0 0,1 90,100 A 90,90 0 0,1 0,180" fill="none" stroke="#8892B0" stroke-width="2" stroke-dasharray="6,4"/>
+          <!-- Línea del Área del Portero (6 metros) - Lado Izquierdo -->
+          <path d="M 0,40 A 60,60 0 0,1 60,100 A 60,60 0 0,1 0,160" fill="none" stroke="#64FFDA" stroke-width="2.5"/>
+          <!-- Estructura de Portería de 3m x 2m (Proyección) -->
+          <rect x="0" y="85" width="8" height="30" fill="#64FFDA"/>
+          <text x="70" y="105" fill="#64FFDA" font-size="11" font-weight="700">Área 6m</text>
+
+          <!-- Línea discontinua de Golpe Franco (9 metros) - Lado Derecho -->
+          <path d="M 400,20 A 90,90 0 0,0 310,100 A 90,90 0 0,0 400,180" fill="none" stroke="#8892B0" stroke-width="2" stroke-dasharray="6,4"/>
+          <!-- Línea del Área del Portero (6 metros) - Lado Derecho -->
+          <path d="M 400,40 A 60,60 0 0,0 340,100 A 60,60 0 0,0 400,160" fill="none" stroke="#64FFDA" stroke-width="2.5"/>
+          <!-- Estructura de Portería - Lado Derecho -->
+          <rect x="392" y="85" width="8" height="30" fill="#64FFDA"/>
+          
+          <!-- Anotaciones de Medidas Métricas -->
+          <text x="175" y="20" fill="#8892B0" font-size="11">Longitud: 40m</text>
+          <text x="15" y="130" fill="#8892B0" font-size="11" transform="rotate(-90 15 130)">Ancho: 20m</text>
+        </svg>
+      </div>
+
+      <div style="background: rgba(100, 255, 218, 0.05); padding: 16px; border-radius: 6px; border-left: 3px solid var(--accent);">
+        <p style="font-size: 14px; color: var(--text-main);">
+          🚫 <strong>Restricción Crítica de Zona:</strong> Los jugadores de campo no tienen permitido pisar el área interna de 6 metros. Cualquier lanzamiento debe ejecutarse con el balón suspendido en el aire antes de tocar el suelo del área.
+        </p>
+      </div>
+    </section>
+
+    <!-- TÉCNICAS DE LANZAMIENTO -->
+    <section class="tecnicas-section">
+      <h2>Tácticas de Lanzamiento Oficiales</h2>
+      <div class="lista-tecnicas">
+        <div class="tecnica-item">
+          <h4>🔥 Tiro en Suspensión</h4>
+          <p>El atacante realiza la secuencia de pasos y salta verticalmente, elevándose por encima del bloque defensivo para rematar en el punto máximo del salto.</p>
+        </div>
+        <div class="tecnica-item">
+          <h4>⚡ Tiro desde la Cadera</h4>
+          <p>Lanzamiento raso que oculta la trayectoria del esférico liberándolo por debajo de la línea de la cintura, buscando sorprender los reflejos del portero.</p>
+        </div>
+        <div class="tecnica-item">
+          <h4>🛡️ Tiro en Apoyo</h4>
+          <p>Mantiene al menos un pie firmemente fijado en el piso, lo que permite al jugador amagar el disparo y cambiar de dirección de manera instantánea.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ENGINE: CONSTRUCTIVE COACH QUIZ -->
+    <section class="quiz-section">
+      <h2>ANÁLISIS TÁCTICO INTEGRADO</h2>
+      <p class="quiz-subtitle">Demuestra tu comprensión de los reglamentos avanzados y la estructura de juego</p>
+
+      <div id="quiz-box">
+        <div class="quiz-question" id="question-text">Cargando análisis táctico...</div>
+        <div class="quiz-options" id="options-container"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="next-btn" id="next-btn" disabled>Siguiente Evaluación ➔</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NOTIFICACIÓN DE INSTALACIÓN (PWA TOAST SIMULADO) -->
+  <div class="pwa-toast" id="pwa-toast">
+    <span style="font-size: 14px; font-weight: 500;">Optimiza la app ejecutándola de forma offline</span>
+    <button id="pwa-btn">Instalar</button>
+  </div>
+
+  <!-- METADATOS Y CRÉDITOS DEL ALUMNO DEL ENTREGABLE -->
+  <footer class="app-footer" style="text-align: center; padding: 2rem; border-top: 1px solid #233554; margin-top: 3rem; color: #8892B0; font-size: 0.9rem;">
+    <p>Desarrollado bajo estándares instruccionales y código estructurado</p>
+    <p style="margin-top: 5px; color: #64FFDA;">Autoría: <strong>PAOLA MARYORIE LIMAYLLA COTOS</strong></p>
+    <p style="font-size: 0.8rem; margin-top: 4px; color: #495670;">Diseño Curricular Progresivo • 2026</p>
+  </footer>
+
+  <script>
+    // BANCO DE DATOS DEL CUESTIONARIO CON ENFOQUE PEDAGÓGICO CONSTRUCTIVO
+    const preguntasTacticas = [
+      {
+        q: "Si un jugador da 4 pasos con el esférico bajo control sin realizar un bote, ¿cuál es la resolución arbitral?",
+        options: [
+          "Se penaliza con falta técnica por exceder la retención permitida (Máximo 3 pasos).",
+          "El juego continúa si el desplazamiento se dirige en ataque.",
+          "Se sanciona con una exclusión directa del jugador de 2 minutos.",
+          "Es un penalti automático a favor del equipo rival."
+        ],
+        correct: 0,
+        explainCorrect: "Exacto. La norma estipula una retención máxima de 3 pasos o 3 segundos. Superarlo rompe la progresión limpia del juego y otorga la posesión al rival.",
+        explainWrong: "Incorrecto. De acuerdo con las reglas, el límite estricto es de 3 pasos. Dar un cuarto paso interrumpe el reglamento y genera pérdida de posesión."
+      },
+      {
+        q: "¿Qué dimensiones oficiales configuran perimetralmente la cancha de balonmano?",
+        options: [
+          "30 metros de longitud por 15 metros de ancho.",
+          "40 metros de longitud por 20 metros de ancho.",
+          "50 metros de longitud por 25 metros de ancho.",
+          "90 metros de longitud por 45 metros de ancho."
+        ],
+        correct: 1,
+        explainCorrect: "Configuración espacial perfecta. Los 40x20 metros determinan las áreas oficiales de la pista, incluyendo las marcas críticas de 6, 7 y 9 metros.",
+        explainWrong: "Respuesta incorrecta. Revisa el plano técnico del campo: la pista oficial mide exactamente 40 metros de largo por 20 metros de ancho."
+      },
+      {
+        q: "¿Cuál es el rol táctico que asume el portero ante un penalti en la línea de los 7 metros?",
+        options: [
+          "Debe abandonar obligatoriamente el campo de juego.",
+          "Defender la portería pudiendo usar cualquier parte de su anatomía corporal.",
+          "Permanecer estático sin mover los pies del suelo.",
+          "Intercambiar funciones con un extremo de campo de forma inmediata."
+        ],
+        correct: 1,
+        explainCorrect: "Excelente. El guardameta es el único habilitado para frenar el esférico utilizando pies o cualquier parte del cuerpo dentro de su área.",
+        explainWrong: "Definición errónea. El portero es la pieza clave en la defensa de los 7m y goza del derecho exclusivo de usar todo su cuerpo para tapar el tiro."
+      },
+      {
+        q: "¿Qué caracteriza al lanzamiento avanzado conocido como 'Tiro en Suspensión'?",
+        options: [
+          "El jugador lanza arrastrando la pelota desde el suelo de la pista.",
+          "El atacante salta verticalmente para superar la altura del bloque defensivo en el aire.",
+          "Se efectúa sin mirar, soltando el esférico desde atrás de la espalda.",
+          "Es ejecutado de forma exclusiva por los árbitros principales."
+        ],
+        correct: 1,
+        explainCorrect: "Correcto. El salto en suspensión busca ganar ventaja aérea sobre la envergadura de los defensas y batir al arquero en la trayectoria de caída.",
+        explainWrong: "Incorrecto. En el tiro en suspensión el jugador ejecuta un fuerte salto para superar en altura a los defensores contrarios antes del lanzamiento."
+      }
+    ];
+
+    let currentIdx = 0;
+
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+    const feedbackBox = document.getElementById("quiz-feedback");
+    const nextBtn = document.getElementById("next-btn");
+
+    function setupQuestion() {
+      feedbackBox.className = "quiz-feedback";
+      feedbackBox.innerHTML = "";
+      nextBtn.disabled = true;
+      optionsContainer.innerHTML = "";
+
+      const currentQ = preguntasTacticas[currentIdx];
+      questionText.innerText = `${currentIdx + 1}. ${currentQ.q}`;
+
+      currentQ.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.classList.add("option-btn");
+        btn.onclick = () => validateAnswer(idx, btn);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function validateAnswer(selectedIdx, clickedBtn) {
+      const currentQ = preguntasTacticas[currentIdx];
+      const allBtns = optionsContainer.querySelectorAll(".option-btn");
+
+      // Bloquear opciones
+      allBtns.forEach(b => b.disabled = true);
+
+      if (selectedIdx === currentQ.correct) {
+        clickedBtn.classList.add("correct");
+        feedbackBox.innerText = currentQ.explainCorrect;
+        feedbackBox.classList.add("show", "feedback-success");
+      } else {
+        clickedBtn.classList.add("wrong");
+        allBtns[currentQ.correct].classList.add("correct");
+        feedbackBox.innerText = currentQ.explainWrong;
+        feedbackBox.classList.add("show", "feedback-error");
+      }
+
+      nextBtn.disabled = false;
+    }
+
+    nextBtn.onclick = () => {
+      currentIdx++;
+      if (currentIdx < preguntasTacticas.length) {
+        setupQuestion();
+      } else {
+        questionText.innerText = "SISTEMA TÁCTICO DE EVALUACIÓN COMPLETO ⚡";
+        optionsContainer.innerHTML = "<p style='color: var(--accent); font-weight:700; text-align:center; font-size:16px;'>Has procesado todas las dinámicas fundamentales del balonmano. Tu perfil analítico está listo para la acción real en la pista.</p>";
+        feedbackBox.className = "quiz-feedback";
+        nextBtn.innerText = "Reiniciar Módulo Evaluativo 🔄";
+        nextBtn.disabled = false;
+        currentIdx = -1;
+      }
+    };
+
+    // Inicializar el motor del Quiz interactivo
+    setupQuestion();
+
+    // NOTIFICACIÓN MÓVIL PWA COCKPIT
+    window.addEventListener('load', () => {
+      const toast = document.getElementById("pwa-toast");
+      setTimeout(() => {
+        toast.classList.add("show");
+      }, 2500);
+
+      document.getElementById("pwa-btn").onclick = () => {
+        alert("Módulo Táctico Vinculado Exitosamente al Escritorio / Celular.");
+        toast.classList.remove("show");
+      };
+    });
+
+    // Worker Service Offline por Blob URL
+    const inlineSw = `
+      self.addEventListener('install', e => self.skipWaiting());
+      self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => new Response("Offline Active"))));
+    `;
+    const swBlob = new Blob([inlineSw], { type: 'application/javascript' });
+    const workerUrl = URL.createObjectURL(swBlob);
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register(workerUrl).catch(() => {});
+    }
+  </script>
+</body>
+</html>

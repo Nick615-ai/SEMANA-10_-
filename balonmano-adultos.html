@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infografía Interactiva: Dinámica y Táctica del Balonmano</title>
+  
+  <!-- Configuración PWA Embebida vía Data URI -->
+  <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22Balonmano%20Expert%22%2C%22short_name%22%3A%22BalonmanoAdultos%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2311141a%22%2C%22theme_color%22%3A%22%2311141a%22%7D">
+  <meta name="theme-color" content="#11141a">
+
+  <!-- Bootstrap 5 CSS para estructura premium y limpia -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Google Fonts: Roboto para un enfoque técnico, maduro y corporativo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- ESTILOS GENERALES Y CONFIGURACIÓN PREMIUM --- */
+    :root {
+      --bg-dark: #11141a;          /* Fondo primario oscuro refinado */
+      --card-bg: #1a1f26;          /* Gris azulado profundo para bloques Bento UI */
+      --accent-gold: #d4af37;      /* Dorado Premium táctico */
+      --text-light: #f1f3f5;       /* Texto principal de alto contraste */
+      --text-secondary: #adb5bd;   /* Texto secundario atenuado */
+      --border-color: #2b3542;     /* Bordes sutiles corporativos */
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      padding-top: 20px;
+      padding-bottom: 40px;
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    /* --- LAYOUT BENTO UI / DASHBOARD CARDS --- */
+    .bento-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 24px;
+      height: 100%;
+      transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
+                  box-shadow 0.3s ease, 
+                  border-color 0.3s ease;
+    }
+
+    /* Efectos Hover avanzados con criterio (Prismic Inspired) */
+    .bento-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-gold);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.08);
+    }
+
+    .bento-header {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bento-icon {
+      font-size: 24px;
+      color: var(--accent-gold);
+    }
+
+    /* --- CAMPO TÁCTICO SVG --- */
+    .tactical-canvas {
+      background: #14211a;
+      border: 2px solid #284435;
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .field-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* --- INTERACTIVIDAD: AUTOEVALUACIÓN --- */
+    .option-item {
+      background-color: #212832;
+      border: 1px solid var(--border-color);
+      color: var(--text-light);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: all 0.2s ease;
+      font-size: 15px;
+    }
+    .option-item:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+      background-color: #2b3542;
+    }
+    
+    .option-item.correct {
+      background-color: rgba(46, 204, 113, 0.15) !important;
+      border-color: #2ECC71 !important;
+      color: #2ECC71 !important;
+    }
+    .option-item.wrong {
+      background-color: rgba(231, 76, 60, 0.15) !important;
+      border-color: #E74C3C !important;
+      color: #E74C3C !important;
+    }
+
+    .feedback-panel {
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-size: 14.5px;
+      display: none;
+    }
+    .feedback-panel.show { display: block; }
+    .panel-success { background: rgba(46, 204, 113, 0.1); border-left: 4px solid #2ECC71; color: #2ECC71; }
+    .panel-error { background: rgba(231, 76, 60, 0.1); border-left: 4px solid #E74C3C; color: #E74C3C; }
+
+    .btn-dashboard {
+      background: transparent;
+      color: var(--accent-gold);
+      border: 1px solid var(--accent-gold);
+      padding: 10px 20px;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .btn-dashboard:hover:not(:disabled) {
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    /* PWA BARRA */
+    .pwa-bar {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--accent-gold);
+      border-radius: 10px;
+      padding: 14px 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      z-index: 1050;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      max-width: 365px;
+      transform: translateY(150px);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .pwa-bar.show { transform: translateY(0); }
+
+    /* Accesibilidad: Reducción de movimiento */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container my-4">
+    
+    <!-- HEADER DEL DASHBOARD -->
+    <header class="row mb-4 align-items-center">
+      <div class="col-md-8 text-center text-md-start">
+        <span class="text-uppercase tracking-wider font-monospace text-warning style-tag" style="font-size: 12px; letter-spacing: 1.5px;">Panel Analítico Avanzado</span>
+        <h1 class="mt-1 text-white">Infografía Interactiva: Dinámica y Táctica del Balonmano</h1>
+      </div>
+      <div class="col-md-4 text-center text-md-end mt-2 mt-md-0">
+        <span class="badge bg-dark border border-secondary text-secondary py-2 px-3">Módulo: Adultos (30-50 años)</span>
+      </div>
+    </header>
+
+    <!-- CORE CONCEPT / BENTO GRID -->
+    <div class="row g-4 mb-4">
+      
+      <!-- Bloque 1: Objetivo General (Ancho completo o destacado) -->
+      <div class="col-lg-6">
+        <div class="bento-card">
+          <div class="bento-header">
+            <h3 class="h5 m-0 text-white">Esencia y Filosofía de Juego</h3>
+            <span class="bento-icon">🎯</span>
+          </div>
+          <p class="text-secondary mb-0" style="font-size: 15px;">
+            El balonmano se fundamenta en una transición técnico-táctica de alta velocidad cuyo objetivo prioritario es **vencer la línea de meta adversaria** mediante lanzamientos con la mano. Requiere coordinación, un férreo compromiso colectivo y una lectura precisa de los espacios físicos en contextos de presión defensiva continua.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bloque 2: Métricas Rápidas del Reglamento -->
+      <div class="col-lg-6">
+        <div class="bento-card">
+          <div class="bento-header">
+            <h3 class="h5 m-0 text-white">Métricas y Parámetros Oficiales</h3>
+            <span class="bento-icon">📊</span>
+          </div>
+          <div class="row g-2 text-center">
+            <div class="col-6 p-2 border-end border-bottom border-dark">
+              <span class="d-block h4 text-warning mb-0">7</span>
+              <small class="text-muted" style="font-size:11px;">JUGADORES ACTIVOS</small>
+            </div>
+            <div class="col-6 p-2 border-bottom border-dark">
+              <span class="d-block h4 text-warning mb-0">3</span>
+              <small class="text-muted" style="font-size:11px;">PASOS / SEGUNDOS MÁX.</small>
+            </div>
+            <div class="col-6 p-2 border-end border-dark">
+              <span class="d-block h4 text-warning mb-0">60m</span>
+              <small class="text-muted" style="font-size:11px;">DURACIÓN (2x30 MIN)</small>
+            </div>
+            <div class="col-6 p-2">
+              <span class="d-block h4 text-warning mb-0">6 metros</span>
+              <small class="text-muted" style="font-size:11px;">ÁREA EXCLUSIVA PORTERO</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SEGUNDA FILA: CAMPO TÁCTICO Y ROLES -->
+    <div class="row g-4 mb-4">
+      
+      <!-- Bloque 3: Mapeo Técnico de la Cancha -->
+      <div class="col-xl-7 col-lg-12">
+        <div class="bento-card">
+          <div class="bento-header">
+            <h3 class="h5 m-0 text-white">Cartografía Espacial y Delimitación Reglamentaria</h3>
+            <span class="bento-icon">📐</span>
+          </div>
+          <p class="text-secondary small mb-3">La pista reglamentaria establece un rectángulo de 40 metros de longitud por 20 metros de ancho, estructurado por zonas de exclusión y tiro específicas:</p>
+          
+          <div class="tactical-canvas">
+            <svg class="field-svg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="200" fill="#1e2d24" stroke="#2c3e35" stroke-width="3"/>
+              <line x1="200" y1="0" x2="200" y2="200" stroke="#d4af37" stroke-width="2" stroke-opacity="0.5"/>
+              <circle cx="200" cy="100" r="24" fill="none" stroke="#d4af37" stroke-width="2" stroke-opacity="0.3"/>
+              
+              <!-- Campo Izquierdo -->
+              <path d="M 0,25 A 85,85 0 0,1 85,100 A 85,85 0 0,1 0,175" fill="none" stroke="#6c757d" stroke-width="1.5" stroke-dasharray="5,4"/>
+              <path d="M 0,45 A 55,55 0 0,1 55,100 A 55,55 0 0,1 0,155" fill="none" stroke="#d4af37" stroke-width="2"/>
+              <rect x="0" y="85" width="6" height="30" fill="#fff"/>
+              <text x="63" y="104" fill="#d4af37" font-size="10" font-weight="bold">Línea 6m</text>
+              <text x="93" y="145" fill="#6c757d" font-size="9">Golpe Franco (9m)</text>
+
+              <!-- Campo Derecho -->
+              <path d="M 400,25 A 85,85 0 0,0 315,100 A 85,85 0 0,0 400,175" fill="none" stroke="#6c757d" stroke-width="1.5" stroke-dasharray="5,4"/>
+              <path d="M 400,45 A 55,55 0 0,0 345,100 A 55,55 0 0,0 400,155" fill="none" stroke="#d4af37" stroke-width="2"/>
+              <rect x="394" y="85" width="6" height="30" fill="#fff"/>
+              
+              <!-- Citas perimetrales -->
+              <text x="175" y="18" fill="#adb5bd" font-size="10">Longitud Oficial: 40m</text>
+              <text x="12" y="120" fill="#adb5bd" font-size="10" transform="rotate(-90 12 120)">Ancho: 20m</text>
+            </svg>
+          </div>
+          <div class="mt-2 text-muted" style="font-size: 13px;">
+            ⚠️ <strong>Nota Reglamentaria:</strong> Ningún atacante puede pisar el área de 6m antes de que el balón abandone sus manos. El contacto del pie con esta zona invalida la jugada ofensiva de manera inmediata.
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloque 4: Roles y Características Físicas -->
+      <div class="col-xl-5 col-lg-12">
+        <div class="bento-card">
+          <div class="bento-header">
+            <h3 class="h5 m-0 text-white">Estructura de Plantel y Envergadura</h3>
+            <span class="bento-icon">🏃‍♂️</span>
+          </div>
+          <div class="accordion accordion-flush" id="rolesAccordion">
+            
+            <div class="accordion-item bg-transparent border-bottom border-dark text-light">
+              <h4 class="accordion-header" id="flush-headingOne">
+                <button class="accordion-button collapsed bg-transparent text-white p-2 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" style="font-size: 14.5px;">
+                  🛡️ Bloque Central / Defensores (Envergadura)
+                </button>
+              </h4>
+              <div id="flush-collapseOne" class="accordion-collapse collapse" data-bs-parent="#rolesAccordion">
+                <div class="accordion-body text-secondary small p-2">
+                  Jugadores situados en el eje defensivo del área. Requieren una envergadura física masiva, usualmente oscilando **entre 1.95 y 2 metros de altura**, ideal para bloquear líneas de pase y lanzamientos frontales en suspensión.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item bg-transparent border-bottom border-dark text-light">
+              <h4 class="accordion-header" id="flush-headingTwo">
+                <button class="accordion-button collapsed bg-transparent text-white p-2 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" style="font-size: 14.5px;">
+                  ⚡ Extremos (Elasticidad y Velocidad)
+                </button>
+              </h4>
+              <div id="flush-collapseTwo" class="accordion-collapse collapse" data-bs-parent="#rolesAccordion">
+                <div class="accordion-body text-secondary small p-2">
+                  Posicionados junto a las bandas laterales. Son perfiles de menor estatura, caracterizados por una **elasticidad suprema**. Su rol es saltar en diagonal hacia el interior del área para encajar tiros con ángulos sumamente reducidos.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item bg-transparent border-bottom border-dark text-light">
+              <h4 class="accordion-header" id="flush-headingThree">
+                <button class="accordion-button collapsed bg-transparent text-white p-2 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" style="font-size: 14.5px;">
+                  🧤 El Portero (Visión y Contraataque)
+                </button>
+              </h4>
+              <div id="flush-collapseThree" class="accordion-collapse collapse" data-bs-parent="#rolesAccordion">
+                <div class="accordion-body text-secondary small p-2">
+                  Pieza clave de la estabilidad defensiva. Debe exhibir reflejos rápidos y una gran sangre fría. Actúa como el iniciador estratégico del juego ofensivo, puesto que la mayoría de los **contraataques rápidos directos nacen directamente de sus manos**.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TERCERA FILA: TÉCNICAS Y SISTEMA DISCIPLINARIO -->
+    <div class="row g-4 mb-4">
+      
+      <!-- Bloque 5: Ejecución y Cinemática de Lanzamientos -->
+      <div class="col-md-6">
+        <div class="bento-card">
+          <div class="bento-header">
+            <h3 class="h5 m-0 text-white">Cinemática de Lanzamientos Comunes</h3>
+            <span class="bento-icon">☄️</span>
+          </div>
+          <ul class="list-unstyled mb-0" style="font-size: 14.5px;">
+            <li class="mb-3 border-start border-warning ps-2">
+              <strong>Tiro en Suspensión:</strong> El atacante se eleva verticalmente tras la carrera, ganando amplitud espacial para superar en altura la muralla de la defensa rival.
+            </li>
+            <li class="mb-3 border-start border-warning ps-2">
+              <strong>Tiro desde la Cadera:</strong> Movimiento técnico donde el jugador libera el balón ocultándolo por debajo de la cintura, sorprendiendo al portero con un tiro raso de trayectoria imprevista.
+            </li>
+            <li class="mb-0 border-start border-warning ps-2">
+              <strong>Tiro en Apoyo:</strong> Ejecutado manteniendo permanentemente al menos un pie sobre el piso. Facilita los amagos veloces y la rectificación de la postura ante el acoso defensivo.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bloque 6: Control Arbitral y Sanciones Directas -->
+      <div class="col-md-6">
+        <div class="bento-card">
+          <div class="bento-header">
+            <h3 class="h5 m-0 text-white">Régimen y Control Disciplinario</h3>
+            <span class="bento-icon">⚖️</span>
+          </div>
+          <p class="text-secondary small">
+            El arbitraje es ejercido simultáneamente por **dos colegiados con idéntica autoridad jerárquica** en la pista, vigilando prioritariamente las transiciones defensivas. El marco de sanciones penales aplicadas se segmenta en:
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge bg-secondary text-wrap p-2 border border-dark text-start" style="width: 100%;">⏱️ <strong>Exclusión de 2 Minutos:</strong> Retirada temporal obligatoria de la cancha, dejando al equipo en inferioridad numérica.</span>
+            <span class="badge bg-secondary text-wrap p-2 border border-dark text-start" style="width: 100%;">🛑 <strong>Descalificación:</strong> Expulsión total del encuentro deportivo (tarjeta roja), requiriendo un sustituto tras expirar 2 minutos.</span>
+            <span class="badge bg-secondary text-wrap p-2 border border-dark text-start" style="width: 100%;">❌ <strong>Expulsión Directa:</strong> Sanción máxima ante agresiones físicas severas. El infractor no puede ser reemplazado por el resto del partido.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CUARTA FILA: INTERACTIVIDAD DE CONTROL (AUTOEVALUACIÓN) -->
+    <section class="row mb-4">
+      <div class="col-12">
+        <div class="bento-card border border-warning">
+          <div class="bento-header">
+            <div>
+              <h3 class="h4 m-0 text-white text-uppercase font-monospace text-warning">Módulo de Validación de Saberes</h3>
+              <small class="text-muted">Autoevaluación analítica para directores técnicos e instructores de balonmano</small>
+            </div>
+            <span class="bento-icon text-warning">📝</span>
+          </div>
+
+          <div id="quiz-root">
+            <div class="h5 text-white mb-3" id="q-title">Cargando reactivo...</div>
+            <div id="options-box"></div>
+            <div class="feedback-panel" id="q-feedback" aria-live="polite"></div>
+            <div class="text-end mt-3">
+              <button class="btn-dashboard" id="next-q-btn" disabled>Siguiente Reactivo ➔</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- PWA BARRA DE RECOMENDACIÓN DE USO OFFLINE -->
+  <div class="pwa-bar" id="pwa-panel">
+    <span class="small text-secondary">Accede a esta suite táctica sin conectividad instalando la PWA corporativa.</span>
+    <button class="btn-dashboard py-1 px-2" style="font-size:12px;" id="pwa-install-btn">Instalar</button>
+  </div>
+
+  <!-- FOOTER CON LOS CRÉDITOS ACADÉMICOS FORMALES -->
+  <footer class="app-footer text-center py-4 mt-5 border-top border-dark text-muted style-footer" style="font-size: 13px;">
+    <p class="mb-1">Estructura curricular diseñada bajo principios de asimilación e infografía modular modularizada.</p>
+    <p class="mb-1 text-white-50">Desarrollo Profesional por: <strong class="text-warning">PAOLA MARYORIE LIMAYLLA COTOS</strong></p>
+    <p class="text-dark-50" style="font-size: 11px; color:#495670;">Front-End Frameworks & Pedagogía de Adultos • Todos los derechos reservados • 2026</p>
+  </footer>
+
+  <!-- BOOTSTRAP 5 JAVASCRIPT BUNDLE -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- LÓGICA DE PROGRAMACIÓN INTERACTIVA (VANILLA JS) -->
+  <script>
+    // BANCO DE DATOS EVALUATIVOS TÁCTICOS (Focalizados en el PDF de Balonmano)
+    const bancoReactivos = [
+      {
+        pregunta: "¿Cuál es el rol estratégico principal que asume el portero moderno más allá de resguardar los tiros a puerta?",
+        opciones: [
+          "Colaborar como pivote auxiliar cruzando la línea divisoria central.",
+          "Iniciar la transición rápida ofensiva, dado que casi la totalidad de los contraataques se originan en sus manos.",
+          "Ejecutar los golpes francos otorgados en la línea discontinua de 9 metros.",
+          "Ejercer la capitanía obligatoria del bloque defensivo central."
+        ],
+        correcta: 1,
+        okFeedback: "Análisis corporativo correcto. La rapidez de reacción del guardameta y su precisión en pases largos constituyen el pilar fundamental del contraataque moderno.",
+        failFeedback: "Evaluación incorrecta. El documento técnico estipula explícitamente que los contraataques rápidos de alto impacto nacen estructuralmente de las manos del portero."
+      },
+      {
+        pregunta: "En términos cinemáticos, ¿qué diferencia sustancial posee el 'Tiro en Suspensión' respecto a un 'Tiro en Apoyo'?",
+        opciones: [
+          "El tiro en suspensión se realiza arrastrando el esférico por el suelo de la pista.",
+          "El tiro en suspensión aprovecha un salto vertical para batir y sobrepasar en altura el bloqueo de la línea defensiva.",
+          "El tiro en apoyo requiere saltar con ambos pies juntos sin tocar el perímetro de juego.",
+          "El tiro en apoyo se ejecuta únicamente para penalizaciones desde la línea de 7 metros."
+        ],
+        correcta: 1,
+        okFeedback: "Perfecto. La elevación vertical permite al lanzador esquivar los brazos extendidos del bloque central y ampliar sus ángulos de tiro eficaces.",
+        failFeedback: "Respuesta incorrecta. La característica esencial del tiro en suspensión es que el jugador marca sus pasos y se eleva en el aire para superar por alto el bloque defensivo."
+      },
+      {
+        pregunta: "Si la zaga defensiva incurre en faltas reiteradas o conductas antideportivas severas, ¿cuál es el esquema sancionatorio regulado por los dos árbitros?",
+        opciones: [
+          "Sanciones de amonestación únicamente verbales sin pérdida de jugadores.",
+          "Pérdida inmediata de 5 puntos en el marcador electrónico del partido.",
+          "Exclusión temporal de 2 minutos del terreno de juego, descalificación o expulsión directa definitiva.",
+          "Reinicio completo del período de tiempo de 30 minutos reglamentarios."
+        ],
+        correcta: 2,
+        okFeedback: "Resolución arbitral acertada. El reglamento contempla la exclusión por 2 minutos, la descalificación (tarjeta roja) o la expulsión según la gravedad de la falta.",
+        failFeedback: "Opción errónea. Los árbitros vigilan con igual autoridad la conducta defensiva, pudiendo dictaminar exclusiones de 2 minutos, descalificaciones o expulsiones directas."
+      }
+    ];
+
+    let reactivoActualIdx = 0;
+
+    const qTitle = document.getElementById("q-title");
+    const optionsBox = document.getElementById("options-box");
+    const qFeedback = document.getElementById("q-feedback");
+    const nextQBtn = document.getElementById("next-q-btn");
+
+    function renderReactivo() {
+      // Reinicio de estados del panel
+      qFeedback.className = "feedback-panel";
+      qFeedback.innerHTML = "";
+      nextQBtn.disabled = true;
+      optionsBox.innerHTML = "";
+
+      const item = bancoReactivos[reactivoActualIdx];
+      qTitle.innerText = `Reactivo ${reactivoActualIdx + 1}: ${item.pregunta}`;
+
+      item.opciones.forEach((opc, i) => {
+        const btnOpt = document.createElement("button");
+        btnOpt.innerText = opc;
+        btnOpt.classList.add("option-item");
+        btnOpt.onclick = () => procesarValidacion(i, btnOpt);
+        optionsBox.appendChild(btnOpt);
+      });
+    }
+
+    function procesarValidacion(indiceElegido, botonPulsado) {
+      const item = bancoReactivos[reactivoActualIdx];
+      const listadoBotones = optionsBox.querySelectorAll(".option-item");
+
+      // Inhabilitar clics adicionales
+      listadoBotones.forEach(b => b.disabled = true);
+
+      if (indiceElegido === item.correcta) {
+        botonPulsado.classList.add("correct");
+        qFeedback.innerText = item.okFeedback;
+        qFeedback.classList.add("show", "panel-success");
+      } else {
+        botonPulsado.classList.add("wrong");
+        listadoBotones[item.correcta].classList.add("correct");
+        qFeedback.innerText = item.failFeedback;
+        qFeedback.classList.add("show", "panel-error");
+      }
+
+      nextQBtn.disabled = false;
+    }
+
+    nextQBtn.onclick = () => {
+      reactivoActualIdx++;
+      if (reactivoActualIdx < bancoReactivos.length) {
+        renderReactivo();
+      } else {
+        qTitle.innerText = "EVALUACIÓN ESTRATÉGICA FINALIZADA ✔️";
+        optionsBox.innerHTML = "<div class='alert alert-dark border-warning text-center py-4'><p class='mb-0 text-warning font-monospace' style='font-size:16px;'>Usted ha procesado exitosamente la matriz conceptual de rendimiento y táctica avanzada sobre Balonmano.</p></div>";
+        qFeedback.className = "feedback-panel";
+        nextQBtn.innerText = "Reiniciar Consola Evaluativa 🔄";
+        nextQBtn.disabled = false;
+        reactivoActualIdx = -1;
+      }
+    };
+
+    // Inicialización del motor analítico
+    renderReactivo();
+
+    // TOAST DE GESTIÓN DE LA PWA CORPORATIVA
+    window.addEventListener('load', () => {
+      const panel = document.getElementById("pwa-panel");
+      setTimeout(() => {
+        panel.classList.add("show");
+      }, 4000);
+
+      document.getElementById("pwa-install-btn").onclick = () => {
+        alert("Estructura PWA Bento UI instalada correctamente en su entorno local de forma simbólica.");
+        panel.classList.remove("show");
+      };
+    });
+
+    // Código Inyectado para Habilitación Offline de Aplicación Progresiva
+    const workerScript = `
+      self.addEventListener('install', e => self.skipWaiting());
+      self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => new Response("Offline Mode active."))));
+    `;
+    const swBlobCode = new Blob([workerScript], { type: 'application/javascript' });
+    const swObjectUrl = URL.createObjectURL(swBlobCode);
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register(swObjectUrl).catch(() => {});
+    }
+  </script>
+</body>
+</html>
